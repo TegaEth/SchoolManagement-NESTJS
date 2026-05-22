@@ -5,6 +5,8 @@ import { Class } from '../classes/class.model';
 import { Course } from '../courses/course.model';
 import { StudentCourse } from './student-course.model';
 
+const STUDENT_ATTRS = ['id', 'firstName', 'lastName', 'email', 'classId', 'createdAt', 'updatedAt'];
+
 @Injectable()
 export class StudentsService {
   constructor(@InjectModel(Student) private studentModel: typeof Student) {}
@@ -15,6 +17,7 @@ export class StudentsService {
 
   findAll() {
     return this.studentModel.findAll({
+      attributes: STUDENT_ATTRS,
       include: [
         { model: Class, attributes: ['id', 'name'] },
         { model: Course, attributes: ['id', 'name'] },
@@ -24,6 +27,7 @@ export class StudentsService {
 
   async findOne(id: number) {
     const record = await this.studentModel.findByPk(id, {
+      attributes: STUDENT_ATTRS,
       include: [
         { model: Class, attributes: ['id', 'name', 'description'] },
         { model: Course, attributes: ['id', 'name', 'description'] },

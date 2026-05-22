@@ -6,6 +6,7 @@ export declare class Student extends Model {
     firstName: string;
     lastName: string;
     email: string;
+    password: string;
     classId: number;
     class: Class;
     courses: Course[];

@@ -19,6 +19,7 @@ const student_model_1 = require("./student.model");
 const class_model_1 = require("../classes/class.model");
 const course_model_1 = require("../courses/course.model");
 const student_course_model_1 = require("./student-course.model");
+const STUDENT_ATTRS = ['id', 'firstName', 'lastName', 'email', 'classId', 'createdAt', 'updatedAt'];
 let StudentsService = class StudentsService {
     studentModel;
     constructor(studentModel) {
@@ -29,6 +30,7 @@ let StudentsService = class StudentsService {
     }
     findAll() {
         return this.studentModel.findAll({
+            attributes: STUDENT_ATTRS,
             include: [
                 { model: class_model_1.Class, attributes: ['id', 'name'] },
                 { model: course_model_1.Course, attributes: ['id', 'name'] },
@@ -37,6 +39,7 @@ let StudentsService = class StudentsService {
     }
     async findOne(id) {
         const record = await this.studentModel.findByPk(id, {
+            attributes: STUDENT_ATTRS,
             include: [
                 { model: class_model_1.Class, attributes: ['id', 'name', 'description'] },
                 { model: course_model_1.Course, attributes: ['id', 'name', 'description'] },

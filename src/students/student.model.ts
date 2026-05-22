@@ -8,6 +8,7 @@ import {
   ForeignKey,
   PrimaryKey,
   AutoIncrement,
+  Unique,
 } from 'sequelize-typescript';
 import { Class } from '../classes/class.model';
 import { Course } from '../courses/course.model';
@@ -26,8 +27,12 @@ export class Student extends Model {
   @Column({ type: DataType.STRING, allowNull: false })
   declare lastName: string;
 
+  @Unique
   @Column({ type: DataType.STRING, allowNull: false })
   declare email: string;
+
+  @Column({ type: DataType.STRING, allowNull: true })
+  declare password: string;
 
   @ForeignKey(() => Class)
   @Column(DataType.INTEGER)

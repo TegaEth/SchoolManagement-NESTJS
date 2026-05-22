@@ -1,5 +1,6 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
 import { ClassesService } from './classes.service';
+import { Public } from 'src/auth/public.decorator';
 
 @Controller('classes')
 export class ClassesController {
